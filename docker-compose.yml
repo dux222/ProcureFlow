@@ -1,0 +1,21 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: procureflow-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: procureflow
+      MYSQL_USER: procureflow
+      MYSQL_PASSWORD: procureflow_dev_password
+      MYSQL_ROOT_PASSWORD: root_dev_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - procureflow_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pprocureflow_dev_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  procureflow_mysql:
